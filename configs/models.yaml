@@ -1,0 +1,32 @@
+# Pricing is a snapshot for reproducibility, not live billing.
+# Units: USD per 1,000,000 tokens. Update when you re-bake the routing table.
+models:
+  - model_id: google/gemini-2.5-flash
+    provider: openrouter
+    capabilities: [text, json, long_context, code]
+    pricing:
+      input_usd_per_million: 0.30
+      output_usd_per_million: 2.50
+    max_output_tokens: 512
+    enabled: true
+    temperature: 0.0
+
+  - model_id: openai/gpt-4o-mini
+    provider: openrouter
+    capabilities: [text, json, code]
+    pricing:
+      input_usd_per_million: 0.15
+      output_usd_per_million: 0.60
+    max_output_tokens: 512
+    enabled: true
+    temperature: 0.0
+
+  - model_id: meta-llama/llama-3.3-70b-instruct
+    provider: openrouter
+    capabilities: [text, json, code]
+    pricing:
+      input_usd_per_million: 0.10
+      output_usd_per_million: 0.25
+    max_output_tokens: 512
+    enabled: true
+    temperature: 0.0

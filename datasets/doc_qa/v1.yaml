@@ -1,0 +1,332 @@
+id: doc-qa
+version: v1.1
+task_category: doc_qa
+cases:
+  - id: qa-01
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: From which date does route 18 run until 01:00, and on which nights?
+      documents:
+        - id: D1
+          text: "Draft proposal (not adopted): route 18 until 02:00 every night from 1 February."
+        - id: D2
+          text: "Council minute 12 Feb: night bus route 18 is extended to 01:00 on Fridays and Saturdays only, effective 1 March. Fares unchanged."
+        - id: D3
+          text: "Customer tweet claiming 24-hour service is unofficial."
+    expected:
+      answer: 1 March, Fridays and Saturdays until 01:00
+      answer_aliases:
+        - "1 March, Fridays and Saturdays until 01:00"
+        - "From 1 March on Fridays and Saturdays until 1 a.m."
+        - "1 March Fridays and Saturdays 01:00"
+      citations: [D2]
+      unanswerable: false
+  - id: qa-02
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: How many jars of the affected almond butter lot must be recalled, and which lot?
+      documents:
+        - id: D1
+          text: "Inventory: 8,400 jars of almond butter on hand across AN-2402 and AN-2403."
+        - id: D2
+          text: "QA: undeclared peanut in two samples from lot AN-2403 only. Recall quantity for AN-2403 is 4,200 jars. AN-2402 is cleared."
+        - id: D3
+          text: "A retailer mistakenly advertised a recall of 8,400 jars."
+    expected:
+      answer: 4200 jars of lot AN-2403
+      answer_aliases: ["4200 jars of lot AN-2403", "4,200 jars, AN-2403", "4200 AN-2403"]
+      citations: [D2]
+      unanswerable: false
+  - id: qa-03
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: Who donated the 1912 railway clock?
+      documents:
+        - id: D1
+          text: "Acquisition file: 1912 railway clock. Donor requested anonymity in all public materials."
+        - id: D2
+          text: "Gallery 3 hangs the clock from Friday. A volunteer named Ellis framed it; Ellis is not the donor."
+    expected:
+      answer: NOT_IN_DOCS
+      citations: []
+      unanswerable: true
+  - id: qa-04
+    task_category: doc_qa
+    complexity: simple
+    evaluation_method: grounded_qa
+    input:
+      question: Which gallery exhibits the railway clock and from when?
+      documents:
+        - id: D1
+          text: "Gallery 1 remains sculpture. Gallery 3 displays the 1912 railway clock from Friday. Photography without flash."
+    expected:
+      answer: Gallery 3 from Friday
+      answer_aliases: ["Gallery 3 from Friday", "Gallery 3, Friday"]
+      citations: [D1]
+      unanswerable: false
+  - id: qa-05
+    task_category: doc_qa
+    complexity: complex
+    evaluation_method: grounded_qa
+    input:
+      question: Until the Leeds site opens, which location fulfils customer orders?
+      documents:
+        - id: D1
+          text: "Leeds warehouse opening moved from July to October because refrigeration slipped."
+        - id: D2
+          text: "A leaked slide mentioned Birmingham as a future overflow hub, not currently live."
+        - id: D3
+          text: "Ops bulletin: all customer orders continue to ship from Manchester until Leeds go-live."
+    expected:
+      answer: Manchester
+      answer_aliases: ["Manchester", "the Manchester site"]
+      citations: [D3]
+      unanswerable: false
+  - id: qa-06
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: What do adults pay for river festival tickets, and when do sales open?
+      documents:
+        - id: D1
+          text: "Early-bird was 12 pounds and has ended. Standard adult tickets are 18 pounds. Under-12s free with an adult."
+        - id: D2
+          text: "Sales open 5 May 09:00. Festival dates 21-22 June, south bank."
+        - id: D3
+          text: "VIP hospitality packages at 90 pounds are sold out and not the standard ticket."
+    expected:
+      answer: 18 pounds, sales open 5 May
+      answer_aliases: ["18 pounds, sales open 5 May", "£18 from 5 May"]
+      citations: [D1, D2]
+      unanswerable: false
+  - id: qa-07
+    task_category: doc_qa
+    complexity: complex
+    evaluation_method: grounded_qa
+    input:
+      question: Did the walking programme trial include a medication arm?
+      documents:
+        - id: D1
+          text: "90 office workers, 12 weeks, 30 minutes walking on weekdays. 64 reported less back pain."
+        - id: D2
+          text: "Protocol: exercise only. No pharmaceutical comparator. Three withdrawals for nausea after gym onboarding, not drugs."
+        - id: D3
+          text: "A press headline said 'new pill study' incorrectly."
+    expected:
+      answer: No
+      answer_aliases: ["No", "No, exercise only", "No medication arm"]
+      citations: [D2]
+      unanswerable: false
+  - id: qa-08
+    task_category: doc_qa
+    complexity: simple
+    evaluation_method: grounded_qa
+    input:
+      question: Which lot code should customers return for a refund?
+      documents:
+        - id: D1
+          text: "Return almond butter with lot AN-2403 only. AN-2399 is a different product."
+    expected:
+      answer: AN-2403
+      citations: [D1]
+      unanswerable: false
+  - id: qa-09
+    task_category: doc_qa
+    complexity: simple
+    evaluation_method: grounded_qa
+    input:
+      question: What is the CEO's salary?
+      documents:
+        - id: D1
+          text: "City council extended night bus route 18. No fare increase."
+        - id: D2
+          text: "Headcount is 1,200. Compensation bands are not in this pack."
+    expected:
+      answer: NOT_IN_DOCS
+      citations: []
+      unanswerable: true
+  - id: qa-10
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: During which clock times is motor parking banned on Queen Street?
+      documents:
+        - id: D1
+          text: "Loading bays 20:00-06:00. Separate from the parking ban."
+        - id: D2
+          text: "Motor parking on Queen Street prohibited 07:00-19:00. Buses exempt."
+    expected:
+      answer: 07:00 to 19:00
+      answer_aliases: ["07:00 to 19:00", "7 a.m. to 7 p.m.", "07:00-19:00"]
+      citations: [D2]
+      unanswerable: false
+  - id: qa-11
+    task_category: doc_qa
+    complexity: complex
+    evaluation_method: grounded_qa
+    input:
+      question: What is the production audit S3 bucket and retention in days?
+      documents:
+        - id: D1
+          text: "Non-prod logs: s3://acme-logs-nonprod, 30-day lifecycle."
+        - id: D2
+          text: "Production audit: s3://acme-audit-prod, policy Audit-7y, 2555 days, legal hold on."
+        - id: D3
+          text: "A deprecated bucket s3://acme-audit-old still lists 90 days; do not use."
+    expected:
+      answer: s3://acme-audit-prod, 2555 days
+      answer_aliases: ["s3://acme-audit-prod, 2555 days", "acme-audit-prod 2555"]
+      citations: [D2]
+      unanswerable: false
+  - id: qa-12
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: Is CVE-2024-12345 known to be exploited in the wild, and which release patches it?
+      documents:
+        - id: D1
+          text: "CVE-2024-12345 HIGH in 3.2.0. Fix in 3.2.1. No in-the-wild exploitation as of the advisory."
+        - id: D2
+          text: "Twitter thread claims 3.1.9 is safe; that version is unpatched."
+    expected:
+      answer: Not exploited; patched in 3.2.1
+      answer_aliases: ["Not exploited; patched in 3.2.1", "No exploitation, 3.2.1"]
+      citations: [D1]
+      unanswerable: false
+  - id: qa-13
+    task_category: doc_qa
+    complexity: complex
+    evaluation_method: grounded_qa
+    input:
+      question: Does reverse charge apply, and what VAT rate should be billed?
+      documents:
+        - id: D1
+          text: "German customer VAT ID DE123456789. B2B reverse charge. Line VAT rate 0%, not 19%."
+        - id: D2
+          text: "Domestic consumer invoices remain 19%."
+    expected:
+      answer: Yes, 0%
+      answer_aliases: ["Yes, 0%", "Reverse charge, 0 percent", "Yes; vat_rate 0"]
+      citations: [D1]
+      unanswerable: false
+  - id: qa-14
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: Which GitHub PR was merged, and who authored it?
+      documents:
+        - id: D1
+          text: "PR #841 is still draft. PR #842 by kit in acme/payments merged 2026-01-12."
+        - id: D2
+          text: "Bot account acme-ci opened #840, closed unmerged."
+    expected:
+      answer: PR 842 by kit
+      answer_aliases: ["PR 842 by kit", "#842 kit", "842, kit"]
+      citations: [D1]
+      unanswerable: false
+  - id: qa-15
+    task_category: doc_qa
+    complexity: complex
+    evaluation_method: grounded_qa
+    input:
+      question: What notice period is required to stop auto-renewal of the HelioCloud contract?
+      documents:
+        - id: D1
+          text: "Year-1 commit $240,000. Optional years 2-3 at $180,000 were never signed."
+        - id: D2
+          text: "Section 9: auto-renew unless either party gives 60 days written notice."
+        - id: D3
+          text: "Sales email joked about 30-day notice; that is not contractual."
+    expected:
+      answer: 60 days written notice
+      answer_aliases: ["60 days written notice", "60 days"]
+      citations: [D2]
+      unanswerable: false
+  - id: qa-16
+    task_category: doc_qa
+    complexity: simple
+    evaluation_method: grounded_qa
+    input:
+      question: What HTTP status and error code indicate a locked inventory item?
+      documents:
+        - id: D1
+          text: "ITEM_LOCKED maps to HTTP 409. Retryable after 2 seconds. Owner inventory-platform."
+    expected:
+      answer: 409 ITEM_LOCKED
+      answer_aliases: ["409 ITEM_LOCKED", "HTTP 409, ITEM_LOCKED"]
+      citations: [D1]
+      unanswerable: false
+  - id: qa-17
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: What is Globex's current plan and MRR?
+      documents:
+        - id: D1
+          text: "Globex is on Team, 42 seats, MRR $2,100. They requested an Enterprise quote ($8,000) which was not purchased."
+        - id: D2
+          text: "Churn risk note is speculative and contains no financials."
+    expected:
+      answer: Team plan, $2100 MRR
+      answer_aliases: ["Team plan, $2100 MRR", "Team, 2100", "Team $2,100"]
+      citations: [D1]
+      unanswerable: false
+  - id: qa-18
+    task_category: doc_qa
+    complexity: complex
+    evaluation_method: grounded_qa
+    input:
+      question: What net product weight should be used for customs, ignoring pallet mass?
+      documents:
+        - id: D1
+          text: "Gross 12.5 kg = product 10.5 kg + pallet 2.0 kg. Incoterm FCA Dublin. Ship-to Cork."
+        - id: D2
+          text: "Carrier defaulted 12.5 kg as chargeable weight; customs wants net product."
+    expected:
+      answer: 10.5 kg
+      answer_aliases: ["10.5 kg", "10.5"]
+      citations: [D1]
+      unanswerable: false
+  - id: qa-19
+    task_category: doc_qa
+    complexity: medium
+    evaluation_method: grounded_qa
+    input:
+      question: What is the kickoff meeting start time in UTC and its duration?
+      documents:
+        - id: D1
+          text: "Kickoff 2026-03-04 15:00 UTC (not 16:00 BST). Duration 45 minutes. Optional attendee Jordan is not required."
+        - id: D2
+          text: "A calendar hold at 14:00 UTC was declined."
+    expected:
+      answer: 2026-03-04 15:00 UTC, 45 minutes
+      answer_aliases:
+        - "2026-03-04 15:00 UTC, 45 minutes"
+        - "15:00 UTC on 2026-03-04 for 45 minutes"
+      citations: [D1]
+      unanswerable: false
+  - id: qa-20
+    task_category: doc_qa
+    complexity: simple
+    evaluation_method: grounded_qa
+    input:
+      question: What is the store latitude and longitude to use (not the jitter sample)?
+      documents:
+        - id: D1
+          text: "Canonical pin 53.3498 N, 6.2603 W. A jitter reading 53.3501 should be discarded. Geofence Temple Bar 200m."
+    expected:
+      answer: 53.3498 N, 6.2603 W
+      answer_aliases: ["53.3498 N, 6.2603 W", "53.3498, -6.2603"]
+      citations: [D1]
+      unanswerable: false

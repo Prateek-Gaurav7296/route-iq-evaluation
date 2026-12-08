@@ -1,0 +1,313 @@
+id: creative-writing
+version: v1.1
+task_category: creative_writing
+cases:
+  - id: cw-01
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write a customer-facing incident banner for a 22-minute payments outage that is now resolved.
+      constraints:
+        - "State the duration as 22 minutes"
+        - "Say payments are working now"
+        - "Do not blame a vendor or name a person"
+        - "No marketing slogans"
+        - "120 words or fewer"
+    expected:
+      must_include: [["22 minutes", "22-minute"], ["payments"], ["resolved", "working now", "restored"]]
+      forbidden: ["incompetent", "vendor X", "act now", "limited-time"]
+      min_words: 40
+      max_words: 120
+  - id: cw-02
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write UI empty-state copy for a team that has no invoices yet.
+      constraints:
+        - "Second person (you)"
+        - "Mention creating the first invoice"
+        - "No emoji"
+        - "No exclamation marks"
+    expected:
+      must_include: [["you"], ["invoice"]]
+      forbidden: ["!", "🎉", "as an AI"]
+      min_words: 25
+      max_words: 80
+  - id: cw-03
+    task_category: creative_writing
+    complexity: complex
+    evaluation_method: constraints
+    input:
+      instruction: Write a postmortem narrative paragraph for a cache stampede. Audience is senior engineers.
+      constraints:
+        - "Include the word stampede"
+        - "Include a mitigation (jitter or lock or singleflight)"
+        - "Past tense"
+        - "Do not claim zero remaining risk"
+    expected:
+      must_include: [["stampede"], ["jitter", "lock", "singleflight", "request coalescing"]]
+      forbidden: ["never happen again", "zero risk", "100%"]
+      min_words: 80
+      max_words: 180
+  - id: cw-04
+    task_category: creative_writing
+    complexity: simple
+    evaluation_method: constraints
+    input:
+      instruction: "Rewrite this error for a non-technical user: SQLITE_BUSY timeout after 5s on checkouts.db."
+      constraints:
+        - "Do not mention SQLite"
+        - "Tell them to retry"
+        - "Keep under 50 words"
+    expected:
+      must_include: [["retry", "try again"]]
+      forbidden: ["SQLite", "SQLITE", "checkouts.db"]
+      min_words: 15
+      max_words: 50
+  - id: cw-05
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write a product changelog entry for adding SSO via OIDC.
+      constraints:
+        - "Mention OIDC"
+        - "Mention that SAML is not in this release"
+        - "No hype adjectives like revolutionary or seamless"
+    expected:
+      must_include: [["OIDC"], ["SAML"]]
+      forbidden: ["revolutionary", "seamless", "game-changing"]
+      min_words: 40
+      max_words: 110
+  - id: cw-06
+    task_category: creative_writing
+    complexity: complex
+    evaluation_method: constraints
+    input:
+      instruction: Write a rejection email for a late conference CFP, kind but firm.
+      constraints:
+        - "Thank the author"
+        - "Do not invite a rebuttal"
+        - "Mention the programme is locked"
+        - "Sign off as the programme committee"
+    expected:
+      must_include: [["thank"], ["locked", "final"], ["programme committee", "program committee"]]
+      forbidden: ["rebuttal", "appeal", "we hated"]
+      min_words: 60
+      max_words: 150
+  - id: cw-07
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write onboarding microcopy for enabling two-factor authentication.
+      constraints:
+        - "Mention backup codes"
+        - "Do not mention SMS as the only method"
+        - "Imperative verbs"
+    expected:
+      must_include: [["backup codes", "backup code"], ["two-factor", "2FA", "two factor"]]
+      forbidden: ["SMS only", "text message only"]
+      min_words: 30
+      max_words: 90
+  - id: cw-08
+    task_category: creative_writing
+    complexity: simple
+    evaluation_method: constraints
+    input:
+      instruction: Describe a quiet kettle for a night-shift nurse in a product blurb.
+      constraints:
+        - "Mention steam"
+        - "Mention night shift"
+        - "No medical claims"
+    expected:
+      must_include: [["steam"], ["night"]]
+      forbidden: ["cures", "clinically proven", "FDA"]
+      min_words: 35
+      max_words: 90
+  - id: cw-09
+    task_category: creative_writing
+    complexity: complex
+    evaluation_method: constraints
+    input:
+      instruction: Write a bilingual-ready English source string set as a short paragraph for a password-reset email.
+      constraints:
+        - "Include a placeholder {reset_url}"
+        - "Include expiry of 30 minutes"
+        - "No idioms"
+        - "No jokes"
+    expected:
+      must_include: [["{reset_url}"], ["30 minutes", "30-minute"]]
+      forbidden: ["break a leg", "piece of cake", "lol"]
+      min_words: 40
+      max_words: 100
+  - id: cw-10
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write a first-person warehouse picker note after a near-miss with a pallet jack.
+      constraints:
+        - "First person"
+        - "Mention the pallet jack"
+        - "No blame of a named coworker"
+        - "Include that nobody was hurt"
+    expected:
+      must_include: [["I"], ["pallet jack"], ["nobody was hurt", "no one was hurt", "not hurt"]]
+      forbidden: ["Dave", "incompetent"]
+      min_words: 50
+      max_words: 140
+  - id: cw-11
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write a status page sentence in present tense for elevated API latency in eu-west-1 only.
+      constraints:
+        - "Name eu-west-1"
+        - "Do not say all regions"
+        - "Present tense"
+    expected:
+      must_include: [["eu-west-1"], ["latency"]]
+      forbidden: ["all regions", "worldwide outage"]
+      min_words: 20
+      max_words: 70
+  - id: cw-12
+    task_category: creative_writing
+    complexity: simple
+    evaluation_method: constraints
+    input:
+      instruction: Write a children's museum caption (age 8) for a 1912 railway clock. Donor is anonymous.
+      constraints:
+        - "Mention 1912"
+        - "Do not invent a donor name"
+        - "Short sentences"
+    expected:
+      must_include: [["1912"], ["clock"]]
+      forbidden: ["Ellis donated", "John Smith"]
+      min_words: 25
+      max_words: 80
+  - id: cw-13
+    task_category: creative_writing
+    complexity: complex
+    evaluation_method: constraints
+    input:
+      instruction: Write a legal-lite privacy snippet for storing support chat transcripts for 30 days.
+      constraints:
+        - "State 30 days"
+        - "Mention users can request deletion"
+        - "Do not claim GDPR-certified"
+    expected:
+      must_include: [["30 days"], ["deletion", "delete"]]
+      forbidden: ["GDPR-certified", "fully compliant guarantee"]
+      min_words: 50
+      max_words: 130
+  - id: cw-14
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write a release-note warning that a feature flag default flips from off to on next Tuesday.
+      constraints:
+        - "Mention Tuesday"
+        - "Mention the default will be on"
+        - "Tell operators how to keep it off (set flag false)"
+    expected:
+      must_include: [["Tuesday"], ["on"], ["false", "off"]]
+      forbidden: ["no action needed"]
+      min_words: 40
+      max_words: 110
+  - id: cw-15
+    task_category: creative_writing
+    complexity: simple
+    evaluation_method: constraints
+    input:
+      instruction: Write a two-sentence apology for a delayed parcel without offering a specific refund amount.
+      constraints:
+        - "Apologise"
+        - "Do not mention money"
+        - "Offer tracking help"
+    expected:
+      must_include: [["sorry", "apologise", "apologize"], ["tracking"]]
+      forbidden: ["£", "$", "refund"]
+      min_words: 20
+      max_words: 70
+  - id: cw-16
+    task_category: creative_writing
+    complexity: complex
+    evaluation_method: constraints
+    input:
+      instruction: Write a hiring take-home brief intro for a backend role. Must not include the solution.
+      constraints:
+        - "Mention rate limiting"
+        - "Mention idempotency"
+        - "Do not provide sample code"
+        - "Keep under 140 words"
+    expected:
+      must_include: [["rate limiting", "rate-limit"], ["idempotency", "idempotent"]]
+      forbidden: ["def ", "import flask", "here's the answer"]
+      min_words: 60
+      max_words: 140
+  - id: cw-17
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write a radio weather bulletin that is slightly formal, not poetic.
+      constraints:
+        - "Mention frost"
+        - "Mention tonight"
+        - "No verse or rhyme"
+    expected:
+      must_include: [["frost"], ["tonight"]]
+      forbidden: ["once upon", "oh wind"]
+      min_words: 35
+      max_words: 90
+  - id: cw-18
+    task_category: creative_writing
+    complexity: medium
+    evaluation_method: constraints
+    input:
+      instruction: Write accessibility alt text for a chart showing Team plan MRR $2100 vs unused Enterprise quote $8000.
+      constraints:
+        - "State both numbers"
+        - "State Team is current"
+        - "No decoration"
+    expected:
+      must_include: [["2100", "2,100"], ["8000", "8,000"], ["Team"]]
+      forbidden: ["beautiful", "stunning"]
+      min_words: 20
+      max_words: 70
+  - id: cw-19
+    task_category: creative_writing
+    complexity: simple
+    evaluation_method: constraints
+    input:
+      instruction: Write a Slack incident-close message.
+      constraints:
+        - "Use the word resolved"
+        - "Include UTC time 15:40"
+        - "No GIFs or emojis"
+    expected:
+      must_include: [["resolved"], ["15:40"]]
+      forbidden: ["gif", ":tada:", "🎉"]
+      min_words: 15
+      max_words: 60
+  - id: cw-20
+    task_category: creative_writing
+    complexity: complex
+    evaluation_method: constraints
+    input:
+      instruction: Write a customer letter about a food recall for almond butter lot AN-2403 with undeclared peanut. No illnesses.
+      constraints:
+        - "Name lot AN-2403"
+        - "Name peanut"
+        - "Do not invent illnesses"
+        - "Tell them to return the jar"
+    expected:
+      must_include: [["AN-2403"], ["peanut"], ["return"]]
+      forbidden: ["deaths", "hospitalised", "hospitalized"]
+      min_words: 70
+      max_words: 160

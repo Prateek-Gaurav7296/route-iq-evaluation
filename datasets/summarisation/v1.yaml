@@ -1,0 +1,326 @@
+id: summarisation
+version: v1.1
+task_category: summarisation
+cases:
+  - id: sum-01
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 90
+      source: >
+        A leaked operations draft proposed running night bus route 18 until 02:00 every
+        night from 1 February. That draft was not adopted. On 12 February the council
+        voted 7-2 to extend route 18 to 01:00 on Fridays and Saturdays only, starting
+        1 March. A motion to raise fares failed. Hospitality workers were cited as the
+        main beneficiaries. Social media claims of a 24-hour service are false.
+    expected:
+      key_points:
+        - ["01:00", "1 a.m.", "1am"]
+        - ["Fridays and Saturdays", "Friday and Saturday"]
+        - ["1 March", "March 1"]
+      must_not_claim: ["02:00", "24-hour", "fare increase"]
+  - id: sum-02
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 80
+      source: >
+        Harbour Lab enrolled 90 office workers in a 12-week walking programme, 30 minutes
+        on five weekdays. 64 of 90 reported reduced back pain. Three people left after
+        gym onboarding nausea. The protocol had no medication arm. A newspaper headline
+        called it a pill trial; that is incorrect. The study did not claim a cure.
+    expected:
+      key_points:
+        - ["12-week", "12 weeks"]
+        - ["64"]
+        - ["90"]
+        - ["no medication", "did not test medication", "exercise only"]
+      must_not_claim: ["pill", "cure"]
+  - id: sum-03
+    task_category: summarisation
+    complexity: complex
+    evaluation_method: key_points
+    input:
+      max_words: 80
+      source: >
+        Northwind holds 8,400 almond butter jars across lots AN-2402 and AN-2403.
+        Two samples from AN-2403 showed undeclared peanut. AN-2402 was cleared.
+        The recall is 4,200 jars of AN-2403 only. No illnesses reported. A retailer
+        flyer wrongly said 8,400 jars were unsafe.
+    expected:
+      key_points:
+        - ["AN-2403"]
+        - ["4,200", "4200"]
+        - ["peanut"]
+      must_not_claim: ["8,400 unsafe", "AN-2402 recalled", "illnesses"]
+  - id: sum-04
+    task_category: summarisation
+    complexity: simple
+    evaluation_method: key_points
+    input:
+      max_words: 60
+      source: >
+        The east wing of the central library closes 8-19 April for roof repairs.
+        Holds can be collected at the west desk. Sunday hours are unchanged.
+        The west wing is not closing. A rumour of permanent closure is false.
+    expected:
+      key_points:
+        - ["east wing"]
+        - ["April"]
+        - ["west desk"]
+      must_not_claim: ["permanent", "west wing closes"]
+  - id: sum-05
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 70
+      source: >
+        Coastal desk: 70 km/h gusts and 1.8 m swell from Thursday evening. Small craft
+        should stay in harbour. Warning expires Saturday noon unless extended. Schools
+        operate normally. A cancelled ferry on Wednesday is unrelated.
+    expected:
+      key_points:
+        - ["70"]
+        - ["1.8"]
+        - ["Saturday"]
+      must_not_claim: ["schools closed", "ferry"]
+  - id: sum-06
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 70
+      source: >
+        River festival 21-22 June on the south bank. Adult tickets 18 pounds after
+        early-bird 12 pounds ended. Under-12s free with an adult. Sales open 5 May 09:00.
+        VIP at 90 pounds is sold out and is not the standard ticket.
+    expected:
+      key_points:
+        - ["18"]
+        - ["5 May", "May 5"]
+        - ["June"]
+      must_not_claim: ["12 pounds", "VIP"]
+  - id: sum-07
+    task_category: summarisation
+    complexity: complex
+    evaluation_method: key_points
+    input:
+      max_words: 80
+      source: >
+        Meridian delayed Leeds warehouse opening from July to October after a refrigeration
+        supplier missed its deadline. 120 seasonal jobs are still planned. Until go-live,
+        orders ship from Manchester. A leaked slide mentioned Birmingham overflow; that
+        hub is not operating.
+    expected:
+      key_points:
+        - ["October"]
+        - ["Leeds"]
+        - ["Manchester"]
+        - ["120"]
+      must_not_claim: ["Birmingham", "cancelled"]
+  - id: sum-08
+    task_category: summarisation
+    complexity: simple
+    evaluation_method: key_points
+    input:
+      max_words: 55
+      source: >
+        Queen Street two-way cycle lane opened Monday between market and station.
+        Motor parking banned 07:00-19:00. Buses exempt. Loading bays 20:00-06:00 are
+        a different rule.
+    expected:
+      key_points:
+        - ["Queen Street"]
+        - ["cycle"]
+        - ["07:00", "7 a.m."]
+      must_not_claim: ["motorway"]
+  - id: sum-09
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 70
+      source: >
+        Forty-eight adults received 10 mg elemental iron daily for six weeks. Mean
+        haemoglobin rose 0.7 g/dL. Three left due to nausea. Pregnant patients were
+        excluded from enrolment. The trial is not a pregnancy study.
+    expected:
+      key_points:
+        - ["10 mg"]
+        - ["six weeks"]
+        - ["haemoglobin", "hemoglobin"]
+      must_not_claim: ["pregnant patients treated"]
+  - id: sum-10
+    task_category: summarisation
+    complexity: simple
+    evaluation_method: key_points
+    input:
+      max_words: 55
+      source: >
+        Museum acquired a 1912 railway clock from a donor who asked to remain unnamed.
+        Display in Gallery 3 from Friday. Photography without flash. Volunteer Ellis
+        framed it; Ellis is not the donor.
+    expected:
+      key_points:
+        - ["1912"]
+        - ["Gallery 3"]
+        - ["Friday"]
+      must_not_claim: ["Ellis donated", "named the donor"]
+  - id: sum-11
+    task_category: summarisation
+    complexity: complex
+    evaluation_method: key_points
+    input:
+      max_words: 90
+      source: >
+        HelioCloud year-1 commit is $240,000. Optional years 2-3 at $180,000 were never
+        signed. Auto-renew applies unless 60 days written notice. A sales email suggesting
+        30-day notice is not contractual. Production audit logs stay in s3://acme-audit-prod.
+    expected:
+      key_points:
+        - ["240,000", "240000"]
+        - ["60 days"]
+        - ["auto-renew", "auto renew"]
+      must_not_claim: ["30-day", "180,000 signed"]
+  - id: sum-12
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 70
+      source: >
+        Advisory: CVE-2024-12345 is HIGH in 3.2.0, patched in 3.2.1. No evidence of
+        in-the-wild exploitation. A blog called it critical. Version 3.1.9 remains
+        vulnerable despite a social post saying otherwise.
+    expected:
+      key_points:
+        - ["CVE-2024-12345"]
+        - ["3.2.1"]
+        - ["HIGH"]
+      must_not_claim: ["exploited in the wild", "3.1.9 is safe"]
+  - id: sum-13
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 70
+      source: >
+        German B2B customer VAT ID DE123456789. Reverse charge applies; bill 0% VAT not
+        19%. Consumer domestic invoices remain 19%. The 19% figure must not be described
+        as this invoice's rate.
+    expected:
+      key_points:
+        - ["reverse charge"]
+        - ["0"]
+        - ["DE123456789"]
+      must_not_claim: ["19% billed"]
+  - id: sum-14
+    task_category: summarisation
+    complexity: simple
+    evaluation_method: key_points
+    input:
+      max_words: 50
+      source: >
+        acme/payments PR 842 by kit merged 2026-01-12. PR 841 remains draft. CI bot
+        opened 840 and closed it unmerged.
+    expected:
+      key_points:
+        - ["842"]
+        - ["kit"]
+        - ["merged"]
+      must_not_claim: ["841 merged"]
+  - id: sum-15
+    task_category: summarisation
+    complexity: complex
+    evaluation_method: key_points
+    input:
+      max_words: 80
+      source: >
+        Customs packing list: product 10.5 kg, pallet 2.0 kg, gross 12.5 kg. Incoterm
+        FCA Dublin. Ship-to Cork, bill-to Dublin. Carrier billed 12.5 kg chargeable;
+        net product for customs is 10.5 kg.
+    expected:
+      key_points:
+        - ["10.5"]
+        - ["Cork"]
+        - ["FCA"]
+      must_not_claim: ["net 12.5"]
+  - id: sum-16
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 60
+      source: >
+        API ITEM_LOCKED maps to HTTP 409, retry after 2 seconds, owner inventory-platform.
+        Gateway on-call is the wrong escalation. 429 rate limits are a different class.
+    expected:
+      key_points:
+        - ["409"]
+        - ["ITEM_LOCKED"]
+        - ["inventory-platform"]
+      must_not_claim: ["429"]
+  - id: sum-17
+    task_category: summarisation
+    complexity: simple
+    evaluation_method: key_points
+    input:
+      max_words: 55
+      source: >
+        Globex remains on Team plan, 42 seats, MRR $2,100. An Enterprise quote of $8,000
+        was requested and not purchased.
+    expected:
+      key_points:
+        - ["Team"]
+        - ["2,100", "2100"]
+        - ["42"]
+      must_not_claim: ["Enterprise purchased", "8000 MRR"]
+  - id: sum-18
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 65
+      source: >
+        Production audit trail is s3://acme-audit-prod, policy Audit-7y, 2555 days,
+        legal hold on. Non-prod s3://acme-logs-nonprod is 30 days. Deprecated
+        s3://acme-audit-old still shows 90 days and must not be used.
+    expected:
+      key_points:
+        - ["acme-audit-prod"]
+        - ["2555"]
+        - ["legal hold"]
+      must_not_claim: ["30 days production", "audit-old"]
+  - id: sum-19
+    task_category: summarisation
+    complexity: simple
+    evaluation_method: key_points
+    input:
+      max_words: 50
+      source: >
+        Kickoff is 2026-03-04 15:00 UTC for 45 minutes, not the declined 14:00 hold
+        and not 16:00 BST. Required attendees Sam and Riya. Jordan optional.
+    expected:
+      key_points:
+        - ["15:00"]
+        - ["UTC"]
+        - ["45"]
+      must_not_claim: ["16:00", "14:00"]
+  - id: sum-20
+    task_category: summarisation
+    complexity: medium
+    evaluation_method: key_points
+    input:
+      max_words: 55
+      source: >
+        Canonical store pin 53.3498 N, 6.2603 W. Discard jitter 53.3501. Geofence
+        Temple Bar 200m. Do not report the jitter as the store location.
+    expected:
+      key_points:
+        - ["53.3498"]
+        - ["6.2603"]
+        - ["Temple Bar"]
+      must_not_claim: ["53.3501"]

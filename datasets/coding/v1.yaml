@@ -1,0 +1,219 @@
+id: coding
+version: v1.1
+task_category: coding
+cases:
+  - id: code-01
+    task_category: coding
+    complexity: simple
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def two_sum(nums, target) returning a list of two indices whose values add to target. Use the first valid pair in left-to-right order. Indices must be distinct."
+    expected:
+      tests:
+        - {function: two_sum, args: [[2, 7, 11, 15], 9], expected: [0, 1]}
+        - {function: two_sum, args: [[3, 2, 4], 6], expected: [1, 2]}
+        - {function: two_sum, args: [[3, 3], 6], expected: [0, 1]}
+  - id: code-02
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def valid_parentheses(s) returning True iff every (, [, { is closed in the correct order."
+    expected:
+      tests:
+        - {function: valid_parentheses, args: ["()[]{}"], expected: true}
+        - {function: valid_parentheses, args: ["(]"], expected: false}
+        - {function: valid_parentheses, args: ["([)]"], expected: false}
+        - {function: valid_parentheses, args: [""], expected: true}
+  - id: code-03
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def merge_intervals(intervals) merging overlapping [start, end] inclusive ranges. Return sorted merged ranges."
+    expected:
+      tests:
+        - {function: merge_intervals, args: [[[1, 3], [2, 6], [8, 10], [15, 18]]], expected: [[1, 6], [8, 10], [15, 18]]}
+        - {function: merge_intervals, args: [[[1, 4], [4, 5]]], expected: [[1, 5]]}
+        - {function: merge_intervals, args: [[]], expected: []}
+  - id: code-04
+    task_category: coding
+    complexity: simple
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def group_anagrams(words) grouping anagrams. Return a list of groups, each group sorted, and groups sorted by the first word."
+    expected:
+      tests:
+        - {function: group_anagrams, args: [["eat", "tea", "tan", "ate", "nat", "bat"]], expected: [["ate", "eat", "tea"], ["bat"], ["nat", "tan"]]}
+        - {function: group_anagrams, args: [[""]], expected: [[""]]}
+  - id: code-05
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def flatten_json(obj, prefix='') flattening a nested dict/list into dot-and-index keys. Lists use 0-based indices. Return a dict of str keys to leaf values."
+    expected:
+      tests:
+        - {function: flatten_json, args: [{"a": {"b": 1}}], expected: {"a.b": 1}}
+        - {function: flatten_json, args: [{"items": [{"id": 2}]}], expected: {"items.0.id": 2}}
+        - {function: flatten_json, args: [{}], expected: {}}
+  - id: code-06
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def parse_csv_line(line) splitting a CSV line. Honour double-quoted fields and escaped quotes as \"\". Do not use the csv module."
+    expected:
+      tests:
+        - {function: parse_csv_line, args: ["a,b,c"], expected: ["a", "b", "c"]}
+        - {function: parse_csv_line, args: ['"a,b",c'], expected: ["a,b", "c"]}
+        - {function: parse_csv_line, args: ['"a""b",c'], expected: ['a"b', "c"]}
+  - id: code-07
+    task_category: coding
+    complexity: simple
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def binary_search(nums, target) on a sorted unique list. Return the index or -1."
+    expected:
+      tests:
+        - {function: binary_search, args: [[1, 3, 5, 7], 5], expected: 2}
+        - {function: binary_search, args: [[1, 3, 5, 7], 2], expected: -1}
+        - {function: binary_search, args: [[], 1], expected: -1}
+  - id: code-08
+    task_category: coding
+    complexity: complex
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def simulate_lru(capacity, ops). ops is a list of [\"put\", key, value] or [\"get\", key]. Puts return nothing. Collect get results in order; missing keys yield -1. Evict least-recently used when over capacity. Both get and put count as a use."
+    expected:
+      tests:
+        - {function: simulate_lru, args: [2, [["put", 1, 1], ["put", 2, 2], ["get", 1], ["put", 3, 3], ["get", 2], ["get", 3]]], expected: [1, -1, 3]}
+        - {function: simulate_lru, args: [1, [["put", 1, 1], ["put", 2, 2], ["get", 1]]], expected: [-1]}
+  - id: code-09
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def roman_to_int(s) converting a valid Roman numeral (I V X L C D M) to int."
+    expected:
+      tests:
+        - {function: roman_to_int, args: ["III"], expected: 3}
+        - {function: roman_to_int, args: ["LVIII"], expected: 58}
+        - {function: roman_to_int, args: ["MCMXCIV"], expected: 1994}
+  - id: code-10
+    task_category: coding
+    complexity: simple
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def mask_email(email) keeping the first and last character of the local part, replacing the middle with exactly 5 asterisks, leaving the domain unchanged. Example a**b@x.com is wrong; ab should become a*****b if longer than 2."
+    expected:
+      tests:
+        - {function: mask_email, args: ["jane.doe@contoso.com"], expected: "j*****e@contoso.com"}
+        - {function: mask_email, args: ["ab@x.io"], expected: "a*****b@x.io"}
+  - id: code-11
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def word_frequencies(text, min_count=1) returning a dict of lowercase word tokens (alphanumeric runs) to counts, omitting those below min_count."
+    expected:
+      tests:
+        - {function: word_frequencies, args: ["A a b"], expected: {"a": 2, "b": 1}}
+        - {function: word_frequencies, args: ["A a b", 2], expected: {"a": 2}}
+        - {function: word_frequencies, args: [""], expected: {}}
+  - id: code-12
+    task_category: coding
+    complexity: complex
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def can_attend_meetings(intervals) True if no [start,end) overlap."
+    expected:
+      tests:
+        - {function: can_attend_meetings, args: [[[0, 30], [5, 10], [15, 20]]], expected: false}
+        - {function: can_attend_meetings, args: [[[7, 10], [2, 4]]], expected: true}
+        - {function: can_attend_meetings, args: [[]], expected: true}
+  - id: code-13
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def rle_decode(s) where digits immediately precede a char, e.g. 3a2b -> aaabb. Digits are always a single decimal digit 1-9."
+    expected:
+      tests:
+        - {function: rle_decode, args: ["3a2b"], expected: "aaabb"}
+        - {function: rle_decode, args: ["1z"], expected: "z"}
+  - id: code-14
+    task_category: coding
+    complexity: simple
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def cents_from_money(text) parsing a string like '$1,234.50' or '1234.5' into integer cents. Round half away from zero to nearest cent."
+    expected:
+      tests:
+        - {function: cents_from_money, args: ["$1,234.50"], expected: 123450}
+        - {function: cents_from_money, args: ["10"], expected: 1000}
+        - {function: cents_from_money, args: ["0.1"], expected: 10}
+  - id: code-15
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def deep_flatten(seq) flattening arbitrarily nested lists of ints into one list, preserving order."
+    expected:
+      tests:
+        - {function: deep_flatten, args: [[[1, [2, [3]], 4]]], expected: [1, 2, 3, 4]}
+        - {function: deep_flatten, args: [[[]]], expected: []}
+  - id: code-16
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def top_k_frequent(nums, k) returning the k most frequent numbers, ties broken by larger number first, result sorted descending by frequency then value."
+    expected:
+      tests:
+        - {function: top_k_frequent, args: [[1, 1, 1, 2, 2, 3], 2], expected: [1, 2]}
+        - {function: top_k_frequent, args: [[4, 4, 5, 5], 1], expected: [5]}
+  - id: code-17
+    task_category: coding
+    complexity: complex
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def eval_rpn(tokens) evaluating reverse Polish notation with + - * / on integers. Division truncates toward zero. tokens are strings."
+    expected:
+      tests:
+        - {function: eval_rpn, args: [["2", "1", "+", "3", "*"]], expected: 9}
+        - {function: eval_rpn, args: [["4", "13", "5", "/", "+"]], expected: 6}
+        - {function: eval_rpn, args: [["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"]], expected: 22}
+  - id: code-18
+    task_category: coding
+    complexity: simple
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def slugify(text) lowercase, keep a-z0-9, split on other chars, join with single hyphens, strip leading/trailing hyphens."
+    expected:
+      tests:
+        - {function: slugify, args: ["Hello, World!"], expected: "hello-world"}
+        - {function: slugify, args: ["---Already--OK---"], expected: "already-ok"}
+        - {function: slugify, args: ["123"], expected: "123"}
+  - id: code-19
+    task_category: coding
+    complexity: medium
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def matrix_spiral(matrix) returning elements of an m x n list-of-lists in clockwise spiral order."
+    expected:
+      tests:
+        - {function: matrix_spiral, args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], expected: [1, 2, 3, 6, 9, 8, 7, 4, 5]}
+        - {function: matrix_spiral, args: [[[1, 2], [3, 4]]], expected: [1, 2, 4, 3]}
+  - id: code-20
+    task_category: coding
+    complexity: complex
+    evaluation_method: hidden_tests
+    input:
+      prompt: "Implement def longest_unique_substring(s) returning the length of the longest substring without repeating characters."
+    expected:
+      tests:
+        - {function: longest_unique_substring, args: ["abcabcbb"], expected: 3}
+        - {function: longest_unique_substring, args: ["bbbbb"], expected: 1}
+        - {function: longest_unique_substring, args: ["pwwkew"], expected: 3}
+        - {function: longest_unique_substring, args: [""], expected: 0}

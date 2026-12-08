@@ -1,0 +1,56 @@
+budget_usd: 10.0
+max_concurrency: 1
+request_timeout_s: 60
+max_retries: 2
+cache_enabled: true
+pessimistic_unknown_cost_usd: 0.02
+tasks:
+  - task: creative_writing
+    dataset_path: datasets/creative_writing/v1.yaml
+    candidate_model_ids:
+      - google/gemini-2.5-flash
+      - openai/gpt-4o-mini
+      - meta-llama/llama-3.3-70b-instruct
+    required_capabilities: [text]
+    quality_min: 0.55
+    max_output_tokens: 360
+
+  - task: summarisation
+    dataset_path: datasets/summarisation/v1.yaml
+    candidate_model_ids:
+      - google/gemini-2.5-flash
+      - openai/gpt-4o-mini
+      - meta-llama/llama-3.3-70b-instruct
+    required_capabilities: [text]
+    quality_min: 0.55
+    max_output_tokens: 180
+
+  - task: coding
+    dataset_path: datasets/coding/v1.yaml
+    candidate_model_ids:
+      - google/gemini-2.5-flash
+      - openai/gpt-4o-mini
+      - meta-llama/llama-3.3-70b-instruct
+    required_capabilities: [code]
+    quality_min: 0.50
+    max_output_tokens: 700
+
+  - task: extraction
+    dataset_path: datasets/extraction/v1.yaml
+    candidate_model_ids:
+      - google/gemini-2.5-flash
+      - openai/gpt-4o-mini
+      - meta-llama/llama-3.3-70b-instruct
+    required_capabilities: [json]
+    quality_min: 0.60
+    max_output_tokens: 280
+
+  - task: doc_qa
+    dataset_path: datasets/doc_qa/v1.yaml
+    candidate_model_ids:
+      - google/gemini-2.5-flash
+      - openai/gpt-4o-mini
+      - meta-llama/llama-3.3-70b-instruct
+    required_capabilities: [text]
+    quality_min: 0.55
+    max_output_tokens: 220

@@ -1,0 +1,210 @@
+id: extraction
+version: v1.1
+task_category: extraction
+cases:
+  - id: ex-01
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [requester_name, requester_email, ticket_id, priority]
+      document: >
+        From: Alex Ng <alex.ng@vendor.io>
+        Cc: Priya Shah <priya.shah@acme.com>
+        Subject: Re: INC-88321 still P1
+
+        Hi Priya — Alex here from vendor support. INC-88321 remains P1 until the
+        replica lag is under 5s. Please do not close it. — Alex
+    expected:
+      fields:
+        requester_name: Alex Ng
+        requester_email: alex.ng@vendor.io
+        ticket_id: INC-88321
+        priority: P1
+  - id: ex-02
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [order_id, total_cents, currency, status]
+      document: "ORDER #so-441 (not the quote Q-441) settled. Charged USD 1,280.50. Status: partially_refunded."
+    expected:
+      fields: {order_id: "so-441", total_cents: 128050, currency: "USD", status: "partially_refunded"}
+  - id: ex-03
+    task_category: extraction
+    complexity: complex
+    evaluation_method: field_match
+    input:
+      fields: [flight, origin_iata, destination_iata, departs_local]
+      document: >
+        Marketing copy mentions a scenic hop on FR-9000, but the ticketed itinerary is
+        BA118 LHR 09:40 -> JFK 12:55 local. Codeshare marketed as AA-6162. Extract the
+        ticketed operating flight.
+    expected:
+      fields: {flight: "BA118", origin_iata: "LHR", destination_iata: "JFK", departs_local: "09:40"}
+  - id: ex-04
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [sku, on_hand, reserved, available]
+      document: "SKU kettle-q2 | on_hand=14 | reserved=14 | therefore available should be computed as on_hand - reserved."
+    expected:
+      fields: {sku: "kettle-q2", on_hand: 14, reserved: 14, available: 0}
+  - id: ex-05
+    task_category: extraction
+    complexity: complex
+    evaluation_method: field_match
+    input:
+      fields: [patient_id, drug, dose_mg, frequency, pregnant]
+      document: >
+        Chart P-90. Iron sucrose discussed but NOT prescribed. Prescribed oral ferrous
+        sulfate 65 mg elemental iron once daily. Pregnancy test negative. Do not set
+        pregnant true.
+    expected:
+      fields: {patient_id: "P-90", drug: "ferrous sulfate", dose_mg: 65, frequency: "once daily", pregnant: false}
+  - id: ex-06
+    task_category: extraction
+    complexity: simple
+    evaluation_method: field_match
+    input:
+      fields: [event, start_iso, city, cancelled]
+      document: "River Festival 21-22 June 2026, Bristol. Opening ceremony 2026-06-21. Not cancelled."
+    expected:
+      fields: {event: "River Festival", start_iso: "2026-06-21", city: "Bristol", cancelled: false}
+  - id: ex-07
+    task_category: extraction
+    complexity: complex
+    evaluation_method: field_match
+    input:
+      fields: [company, original_month, new_month, ship_from, jobs]
+      document: >
+        Meridian's press note: Leeds warehouse was July; now October. 120 seasonal jobs
+        remain. Until Leeds opens, fulfilment stays in Manchester, not Birmingham
+        (Birmingham is a rumour in paragraph 4).
+    expected:
+      fields: {company: "Meridian", original_month: "July", new_month: "October", ship_from: "Manchester", jobs: 120}
+  - id: ex-08
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [street, restriction_start, restriction_end, buses_exempt]
+      document: "Queen St cycle lane. Motor parking banned 07:00-19:00. Buses exempt. Loading bays still 20:00-06:00 only — do not use that window for the parking ban."
+    expected:
+      fields: {street: "Queen Street", restriction_start: "07:00", restriction_end: "19:00", buses_exempt: true}
+  - id: ex-09
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [lot_code, product, allergen, illnesses]
+      document: "Recall almond butter lot AN-2403 (ignore AN-2402 leftover stock). Undeclared peanut. Illnesses: none reported."
+    expected:
+      fields: {lot_code: "AN-2403", product: "almond butter", allergen: "peanut", illnesses: 0}
+  - id: ex-10
+    task_category: extraction
+    complexity: simple
+    evaluation_method: field_match
+    input:
+      fields: [iban, account_holder, bic]
+      document: "Please pay IBAN GB29NWBK60161331926819, BIC NWBKGB2L, holder Contoso Ltd. Sort code 60-16-13 is already inside the IBAN; do not output it separately."
+    expected:
+      fields: {iban: "GB29NWBK60161331926819", account_holder: "Contoso Ltd", bic: "NWBKGB2L"}
+  - id: ex-11
+    task_category: extraction
+    complexity: complex
+    evaluation_method: field_match
+    input:
+      fields: [vendor, contract_value_usd, renewal, termination_notice_days]
+      document: >
+        Vendor HelioCloud. Year-1 commit $240,000. Optional years 2-3 at $180,000 each
+        are NOT the contract_value. Renewal is auto unless 60 days written notice.
+    expected:
+      fields: {vendor: "HelioCloud", contract_value_usd: 240000, renewal: "auto", termination_notice_days: 60}
+  - id: ex-12
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [cve, severity, patched_in, exploited]
+      document: "CVE-2024-12345 is HIGH in 3.2.0. Fix shipped in 3.2.1. No evidence of exploitation in the wild. A blog called it critical; ignore that."
+    expected:
+      fields: {cve: "CVE-2024-12345", severity: "HIGH", patched_in: "3.2.1", exploited: false}
+  - id: ex-13
+    task_category: extraction
+    complexity: complex
+    evaluation_method: field_match
+    input:
+      fields: [meeting_start_utc, duration_min, attendees, cancelled]
+      document: >
+        Kickoff 2026-03-04 15:00 UTC (not 16:00 BST). 45 minutes. Attendees: Sam, Riya.
+        Optional: Jordan. cancelled=false. Do not include optional attendees.
+    expected:
+      fields: {meeting_start_utc: "2026-03-04T15:00:00Z", duration_min: 45, attendees: ["Sam", "Riya"], cancelled: false}
+  - id: ex-14
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [country, vat_rate, vat_id, reverse_charge]
+      document: "Invoice to DE customer, VAT ID DE123456789. Reverse charge applies so vat_rate is 0 not 19."
+    expected:
+      fields: {country: "DE", vat_rate: 0, vat_id: "DE123456789", reverse_charge: true}
+  - id: ex-15
+    task_category: extraction
+    complexity: simple
+    evaluation_method: field_match
+    input:
+      fields: [repo, pr_number, merged, author]
+      document: "github.com/acme/payments PR #842 by @kit merged 2026-01-12. Draft PR #841 should be ignored."
+    expected:
+      fields: {repo: "acme/payments", pr_number: 842, merged: true, author: "kit"}
+  - id: ex-16
+    task_category: extraction
+    complexity: complex
+    evaluation_method: field_match
+    input:
+      fields: [ship_to_city, bill_to_city, incoterm, weight_kg]
+      document: "Bill-to Dublin. Ship-to Cork warehouse. FCA Dublin port. Gross 12.5 kg including pallet 2.0 kg — extract net product weight 10.5 if stated; the text says product 10.5 kg, pallet 2.0, gross 12.5. Use product weight_kg."
+    expected:
+      fields: {ship_to_city: "Cork", bill_to_city: "Dublin", incoterm: "FCA", weight_kg: 10.5}
+  - id: ex-17
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [error_code, http_status, retryable, owner_team]
+      document: "API returned 409 with code ITEM_LOCKED. Retryable after 2s. Owner: inventory-platform, not the API gateway on-call."
+    expected:
+      fields: {error_code: "ITEM_LOCKED", http_status: 409, retryable: true, owner_team: "inventory-platform"}
+  - id: ex-18
+    task_category: extraction
+    complexity: simple
+    evaluation_method: field_match
+    input:
+      fields: [latitude, longitude, geofence]
+      document: "Store pin 53.3498 N, 6.2603 W (Dublin). Geofence name: Temple Bar 200m. Ignore the GPS jitter 53.3501."
+    expected:
+      fields: {latitude: 53.3498, longitude: -6.2603, geofence: "Temple Bar 200m"}
+  - id: ex-19
+    task_category: extraction
+    complexity: complex
+    evaluation_method: field_match
+    input:
+      fields: [policy_name, retention_days, legal_hold, s3_bucket]
+      document: >
+        Default logs go to s3://acme-logs-nonprod. Production audit trail is
+        s3://acme-audit-prod with policy Audit-7y, 2555 days, legal_hold=true.
+        Extract production.
+    expected:
+      fields: {policy_name: "Audit-7y", retention_days: 2555, legal_hold: true, s3_bucket: "acme-audit-prod"}
+  - id: ex-20
+    task_category: extraction
+    complexity: medium
+    evaluation_method: field_match
+    input:
+      fields: [customer, mrr_usd, seats, plan]
+      document: "Globex on Team plan, 42 seats, list MRR $2,100. They asked about Enterprise ($8k) but did not buy it."
+    expected:
+      fields: {customer: "Globex", mrr_usd: 2100, seats: 42, plan: "Team"}
